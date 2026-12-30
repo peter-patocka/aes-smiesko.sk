@@ -1,0 +1,110 @@
+.hero {
+  position: relative; overflow: clip;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between;
+  min-height: min(100svh, 1080px);
+  padding-top: calc(var(--header) + clamp(16px, 3vh, 40px));
+  background: var(--paper);
+  h1 {
+    padding: 0 var(--gutter);
+    font-size: clamp(2rem, 8.5vw, 11.5rem);
+    line-height: .96; letter-spacing: -.035em;
+    span { display: block; transform-origin: 0 50%; width: max-content; }
+  }
+}
+.hero-intro {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 72px);
+  padding: clamp(20px, 3vh, 36px) var(--gutter) 0;
+  > p { max-width: 23em; font-size: clamp(1.1rem, 1.35vw, 1.35rem); line-height: 1.45; }
+  .ignition { margin-left: auto; }
+}
+.hero-actions { display: flex; align-items: center; gap: 24px; }
+.hero-facts { font-size: 1rem; line-height: 1.5; font-weight: 600; a { text-underline-offset: 4px; } }
+
+.hero-stage {
+  position: relative; margin-top: clamp(8px, 2vh, 24px);
+  padding-left: calc(var(--gutter) - 24px);
+  &::after { /* workshop floor */
+    content: ''; position: absolute; inset: auto 0 0; height: 5%; background: var(--ink); z-index: -1;
+  }
+}
+.hero-car {
+  overflow: visible; max-width: none;
+  width: min(94vw, 126svh, 1700px); height: auto;
+}
+
+/* car paint */
+.car-ghost { fill: var(--panel); stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.car-lines { fill: none; stroke: #dfe6e4; stroke-width: 3; stroke-linecap: round; .soft { stroke-width: 2; opacity: .45; } }
+.grille { stroke: var(--red); stroke-width: 5; stroke-linecap: round; fill: none; }
+.sill { stroke: var(--red); stroke-width: 4; fill: none; }
+.headlight, .taillight { fill: #ff3b2f; }
+.tyre { fill: #12181a; }
+.rim { fill: #2a3539; stroke: #dfe6e4; stroke-width: 3; }
+.disc { fill: #12181a; stroke: #6b787c; stroke-width: 2; }
+.caliper { fill: none; stroke: #ff3b2f; stroke-width: 9; }
+.spokes path { fill: none; stroke: #dfe6e4; stroke-width: 5; stroke-linecap: round; }
+.hub { fill: #ff3b2f; }
+.wheel-circuit {
+  .tyre { fill: var(--panel); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 14 7; }
+  .rim { fill: none; stroke: var(--red); }
+  .disc { fill: none; stroke: var(--ink); }
+  .spokes path { stroke: var(--ink); stroke-width: 3; }
+}
+.traces {
+  path { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; }
+  circle { fill: var(--panel); stroke: var(--red); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+}
+.harness {
+  .wire { stroke-width: 7; stroke-dasharray: 1; }
+  .pulse { stroke-width: 3.5; }
+}
+.chip rect { fill: var(--ink); stroke: #dfe6e4; stroke-width: 3; }
+.chip .chip-core { fill: var(--red); stroke: none; }
+
+.hero-services {
+  position: relative; display: flex; gap: 0 clamp(18px, 2.6vw, 44px); justify-content: space-between;
+  padding: 14px var(--gutter) 18px; background: var(--ink); color: #fff;
+  a {
+    display: flex; align-items: center; gap: 10px; min-height: 44px;
+    font-weight: 600; font-size: 1rem; line-height: 1.25; text-decoration: none;
+    &::before {
+      content: ''; flex: none; width: 22px; height: 8px; border-radius: 4px; background: var(--wire);
+      transform-origin: 0 50%; transition: transform .35s var(--snap);
+    }
+    &:hover::before { transform: scaleX(1.35); }
+  }
+}
+
+/* entrance + idle */
+html[data-motion='on'] .hero {
+  h1 span { animation: stretch 1s var(--snap) both; &:last-child { animation-delay: .1s; } }
+  .harness .wire { animation: draw 1.6s var(--glide) backwards; animation-delay: calc(.25s + var(--i) * .1s); }
+  .traces path { animation: draw .9s var(--glide) backwards; animation-delay: calc(.4s + var(--i) * .06s); }
+  .traces circle { animation: appear .3s backwards calc(1s + var(--i) * .06s), pop 4.8s ease-in-out infinite calc(2s + var(--i) * .3s); }
+  .harness .pulse { animation: appear .4s backwards 2.2s, pulse 5s linear infinite calc(var(--i) * -1.3s); }
+  .car-sprung { animation: idle 3.4s ease-in-out infinite; }
+  .headlight, .taillight { animation: start 1s steps(1) .5s both, breathe 4s ease-in-out 1.6s infinite; }
+  .chip-core { animation: breathe 2.4s ease-in-out infinite; }
+  .wheel-circuit .spokes { animation: turn 24s linear infinite; }
+}
+@keyframes stretch { from { transform: scaleX(.6); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { 0%, 60%, 100% { transform: none; } 75% { transform: scale(1.7); } }
+@keyframes idle { 50% { transform: translateY(1.6px); } }
+@keyframes start { 0% { fill: #5b2a27; } 45% { fill: #ff3b2f; } 60% { fill: #5b2a27; } 100% { fill: #ff3b2f; } }
+@keyframes breathe { 50% { fill: #ff7a5c; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+@media (max-width: 1180px) { .hero-services { flex-wrap: wrap; justify-content: flex-start; } }
+@media (max-width: 899px) {
+  .hero { min-height: 0; }
+  .hero h1 { font-size: 8.7vw; line-height: 1.02; }
+  .hero-intro { gap: 22px; .ignition { margin-left: 0; } }
+  .hero-actions { flex-wrap: wrap; gap: 18px 24px; }
+  .hero-stage { padding-left: 0; margin-top: 28px; }
+  /* phones: the car drives off to the left, electronics take the stage */
+  .hero-car { width: 172vw; margin-left: -58vw; }
+  .hero-services { display: block; padding-block: 12px 20px; li + li { border-top: 1px solid #3a484c; } a { min-height: 52px; font-size: 1.06rem; } }
+}
+@media (min-width: 600px) and (max-width: 899px) { .hero-car { width: 120vw; margin-left: -14vw; } }

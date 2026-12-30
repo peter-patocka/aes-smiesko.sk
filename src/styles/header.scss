@@ -1,467 +1,85 @@
 .header {
-  /* Header box settings */
-    top: 0;
-    display: block;
-    width: 100%;
-    padding: 20px;
-    position: fixed;
-    z-index: 99999;
-    
-  /* ----------END OF HEADER BOX SETTINGS---------- */
-
-  /* LOGO Settings */
-    .logo-container {
-      float: left;
-    }
-
-    .logo {
-      /* Logo and logo-text settings*/
-      font-size: 24px;
-      font-weight: bold;
-      text-decoration: none;
-      color: #000;
-      padding: 10px;
-
-      /* LOGO Image settings */
-        img {
-          margin-right: 10px;
-          max-height: 50px;
-          display: inline-block;
-          vertical-align: middle; 
-        }
-      /* -------------------- */
-
-      /* Logo text centering with the image*/
-        span {
-          display: inline-block;
-          vertical-align: middle;
-
-          &:hover {
-            color: #ddd;
-          }
-        }
-
-
-      /* -------------------- */
-    }
-
-    span.logo-text {
-      color: #ffffff;
-    }
-  /* ----------END OF LOGO SETTINGS---------- */
-  
-  /* MENU GENERAL SETTINGS */
-
-    /* Menu Container Settings */
-      .menu {
-        float: right;
-      }
-    /* ----------END OF MENU CONTAINER SETTINGS---------- */
-
-    /* Menu <li> Settings */
-      li {
-        display: inline-block;
-        vertical-align: middle;
-      }
-    /* ----------END OF MENU <li> SETTINGS---------- */
-      .vcenter {
-        display: inline-block;
-        vertical-align: middle; 
-        margin-right: 10px;
-      }
-    /* Menu Item Settings */
-      a.menu_item {       
-        position: relative;
-        padding: 15px;
-        text-decoration: none;
-        font-size: 16px;
-        font-family: inherit;
-        text-align: left;
-        color: #fff;
-        text-shadow: 1px 1px 1px #0c1011;
-        display: inline-block;
-
-        /* Menu Items' Hover Settings*/
-          &:hover {
-            color: #ff1f1d !important;
-            
-            &:before {
-              visibility: visible;
-              transform: scaleX(1);
-            }
-          }
-        /* -------------------- */
-
-        &:before {
-          content: "";
-          position: absolute;
-          width: 100%;
-          height: 2px;
-          bottom: 0;
-          left: 0;
-          background-color: #ff1f1d;
-          visibility: hidden;
-          transform: scaleX(0);
-          transition: all 0.5s cubic-bezier(0.17, 0.67, 0.83, 0.67) 0s;
-        }
-      }
-    /* ----------END OF MENU ITEM SETTINGS---------- */
-
-    /* Menu Items Icons Settings */
-      .icon_menu_li {
-        max-width: 20px;
-        margin-right: 9px;
-      }
-    /* ---------END OF MENU ITEMS ICONS SETTINGS----------- */
-
-    /* GENERAL DROP DOWN MENU SETTINGS */
-
-      /* Drop down Menu Container */
-        .dropdown {
-          margin: 0;
-          padding: 0;
-          overflow: hidden;
-
-          .menu_item:before {
-            content: none;
-          }
-
-          /* Last drop down in the menu */
-          &:last-of-type {
-            ul.dropdown-content {
-                right: 20px;
-                min-width: 180px;
-            }
-          }
-
-          /* Show the dropdown menu on hover */
-            &:hover {
-              ul.dropdown-content {
-                display: block;
-                position: absolute;
-              }
-            }
-          /* ---------END OF SHOW DROP DOWN MENU ON HOVER----------- */
-        }
-      /* ----------END OF DROP DOWN MENU CONTAINER---------- */
-
-      /* Drop down Menu Box Settings */
-        ul.dropdown-content {
-          margin: 0;
-          max-width: 250px;
-          display: none;
-          position: absolute;
-          background-color: #f9f9f9;
-          box-shadow: 0px 0px 3px 0px rgba(0,0,0,0.13);
-          border-radius: 6px;
-          //z-index: 9999;
-
-          /* Drop down Menu <li> Settings */
-            li {
-              background: none;
-              margin-left: 0;
-              display: block;
-              border-bottom: 1px solid #f0f0f0;
-
-                &:last-child {
-                  border: 0;
-                  
-                  a {
-                    &:hover {
-                      &:before {
-                        content: none;
-                      }
-                    }
-                  }
-                }
-
-              /* Drop down Menu Items Settings */
-                a {
-                  display: block;
-                  background-image: none;
-                  margin: 0;
-                  padding: 25px;
-                  font-family: inherit;
-                  font-size: 16px;
-                  color: #5C5D5D;
-                  text-shadow: 1px 1px 1px #e2e2e2;
-                  text-decoration: none;
-
-                  &:hover {
-                    background: none;
-                    color: #2a9d90;
-                    text-shadow: 1px 1px 1px #f1f1f1;
-                  }
-
-                  &:before {
-                    content: "";
-                    position: absolute;
-                    width: 100%;
-                    height: 2px;
-                    bottom: 0;
-                    left: 0;
-                    background-color: #57b6ca;
-                    visibility: visible;
-                    transform: scaleX(0);
-                    transition: all 0.5s cubic-bezier(0.17, 0.67, 0.83, 0.67) 0s;
-                  }
-                }
-              /* ----------END OF DROP DOWN MENU ITEMS SETTINGS---------- */  
-            }
-          /* ----------END OF DROP DOWN MENU <li> SETTINGS---------- */
-        }
-      /* ----------END OF MENU BOX SETTINGS---------- */
-
-      /* Checkbox and burger icon on Desktop menu version*/
-
-        /* Checkbox Settings */
-          .menu-btn {
-            display: none;
-          }
-        /* ---------END OF CHECKBOX SETTINGS----------- */
-
-        /* Burger Icon Settings */
-          .navicon {
-            display: none; // Removes Burger Icon on Desktop Version
-            color: #ffffff;
-            font-size: 20px;
-            transition: 0.3s;
-            //The Burger Icon hover is set on the Burger Icon Container! Check Burger Icon Container Settings in MAX SCREEN SIZE 1280px:)
-          }
-        /* ---------END OF BURGER ICON SETTINGS----------- */
-
-      /* ---------END OF CHECKBOX AND BURGER ICON ON DESKTOP VERSION----------- */
-
-      /* DROP DOWN MENU SCROLLBAR SETTINGS */
-
-        /* Scrollbar Settings */
-          ::-webkit-scrollbar {
-            width: 9px;
-          }
-        /* ----------END OF SCROLLBAR SETTINGS---------- */
-
-        /* Scrollbar Track Settings */
-          ::-webkit-scrollbar-track {
-            background: #dbdbdb;
-            border-radius: 1px;
-          }
-        /* ----------END OF SCROLLBAR TRACK SETTINGS---------- */
-
-        /* Scrollbar Handle Settings */
-          ::-webkit-scrollbar-thumb {
-            background: #2a9d90;
-            border-radius: 1px;
-
-            /* Scrollbar Handle on hover Settings */
-              &:hover {
-                background: #2a9d90;
-              }
-            /* ----------END OF SCROLLBAR HANDLE ON HOVER SETTINGS---------- */
-          }
-        /* ----------END OF SCROLLBAR HANDLE SETTINGS---------- */
-
-      /* ---------- END OF DROP DOWN MENU SCROLLBAR ---------- */
-
-    /* ---------END OF GENERAL DROP DOWN MENU SETTINGS----------- */
-
-  /* ---------END OF MENU GENERAL SETTINGS----------- */
-
-  /* MOBILE HEADER SETTINGS */
-   
-    /* MAX SCREEN SIZE 1280px */
-      @media screen and (max-width: 1280px) {
-          /* MENU CONTAINER SETTINGS */
-          position: sticky !important;
-        background: linear-gradient(#1f242a, #404e51) !important;
-
-            .menu {
-              float: none;
-              display: none;
-              text-align: left;
-              max-height: 0;
-              transition: max-height .2s ease-out;
-              clear: both;
-              margin: 0 auto;
-              list-style: none;
-            }
-          /* ----------END OF MENU CONTAINER---------- */
-          
-          /* RESPONSIVE MENUBOX HEIGHT */
-            .menu-btn:checked ~ .menu {
-              display: block;
-              max-height: 60vh;
-              overflow-y: auto;
-              overscroll-behavior: contain;
-            }
-          /* ---END OF RESPONSIVE MENU HEIGHT--- */
-      
-
-        /* LOGO SETTINGS */
-          .logo {
-            float: none;
-          }
-        /* ----------END OF LOGO SETTINGS---------- */
-
-        /* MENU <li> SETTINGS*/
-          li {
-            clear: both;
-            display: block;
-          }
-        /* ----------END OF MENU <li> SETTINGS---------- */
-
-        /* MENU ITEMS SETTINGS */
-          a.menu_item {
-            padding: 20px;
-            text-align: left;
-            float: none;
-            display: block;
-            text-decoration: none;
-            color: #fff;
-            font-family: inherit;
-            font-size: 16px;
-
-            /* MENU ITEMS HOVER SETTINGS */
-              &:hover {
-                color: #2a9d90;
-              }
-            /* ----------END OF MENU ITEMS HOVER SETTINGS---------- */
-          }
-        /* ----------END OF MENU ITEMS SETTINGS---------- */
-
-        /* DROP DOWN MENU SETTINGS*/
-          .dropdown {
-            padding-bottom: 15px;
-
-            /* DROP DOWN MENU BOX SETTINGS */
-              &:hover {
-                //show dropdown contents by default
-                ul.dropdown-content {
-                  position: relative;
-                  display: contents;
-                  z-index: 99999;
-                }
-              }
-            /* ----------END OF DROP DOWN MENU BOX SETTINGS---------- */
-          } 
-
-          ul.dropdown-content {
-            /* DROP DOWN MENU <li> SETTINGS */
-            position: relative;
-            display: contents;
-            z-index: 99999;
-
-              li {
-                margin: 0 0 0 30px;
-                border-bottom: 1px solid #f0f0f0;
-
-                a {
-                  padding: 20px;
-                }
-                
-                &:last-child {
-                  border-bottom: 1px solid #f0f0f0;
-
-                  a {
-                    &:hover {
-                      &:before {
-                        content: "";
-                      }
-                    }
-                  }
-                }
-              }
-            /* ----------END OF DROP DOWN MENU <li> SETTINGS---------- */    
-          }
-
-          /* GENERAL BURGER ICON SETTINGS */
-
-            /* Burger Icon Container */
-              .menu-icon {
-                cursor: pointer;
-                float: right;
-                padding: 15px;
-                position: relative;
-                user-select: none;
-              }
-            /* ----------END OF BURGER ICON CONTAINER---------- */
-
-            /* Burger Icon Settings */
-              .navicon {
-                display: block;
-                position: relative;
-                color: #ffffff;
-
-                &:hover {
-                  color: #ff1f1d;
-                }
-              }
-            /* ----------END OF GENERAL BURGER ICON SETTINGS---------- */
-
-          /* ----------END OF GENERAL BURGER ICON SETTINGS---------- */
-
-        /* ----------END OF DROP DOWN MENU SETTINGS---------- */
-
-      }
-    /* ----------END OF MAX SCREEN SIZE 1280px---------- */
-
-    @media screen and (max-width: 700px) {
-      span.logo-text {
-        display: none;
-      }
-    }
-
-    /* MAX SCREEN SIZE 425px */
-      @media screen and (max-width: 425px) {
-        .logo {
-          font-size: 18px;
-        }
-      }
-    /* ----------END OF MAX SCREEN SIZE 425px---------- */
-
-    /* MAX SCREEN SIZE 340px */
-      @media screen and (max-width: 253px) {
-          .logo-container {
-            display: flex;
-            justify-content: center;
-            float: none;
-            clear: both;
-            margin: 0 auto;
-            text-align: center;
-          }
-          label.menu-icon {
-            display: flex;
-            justify-content: center;
-            float: none;
-            clear: both;
-            margin: 0 auto;
-            text-align: center;
-          }
-      }
-    /* ----------END OF MAX SCREEN SIZE 340px---------- */
-  
-  /* ----------END OF MOBILE HEADER SETTINGS---------- */
-}
-
-.default-pos {
-  background-color: rgba(255,255,255,0);
-  transition-timing-function: ease-in;
-  transition: 0.3s;
-
-  span.logo-text {
-    color: #fff;
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px);
+  height: var(--header); padding: 0 var(--gutter);
+  &::before { /* backdrop; separate layer so the open menu is not trapped by a filter */
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    transform: translateY(-101%); transition: transform .4s var(--snap);
   }
+  &.is-scrolled::before { transform: none; }
+}
+.header-logo {
+  margin-right: auto; padding: 14px 0;
+  svg { width: clamp(104px, 9vw, 136px); height: auto; transform-origin: 0 50%; transition: transform .4s var(--snap); }
+}
+.logo-accent { fill: var(--red); }
+.header.is-scrolled .header-logo svg { transform: scale(.86); }
 
-  @media screen and (min-width: 1281px) {
-    .menu > li > a.menu_item {   
-      color: #fff;
-      text-shadow: none;
+.header-phone {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 16px;
+  background: var(--ink); color: #fff; border-radius: 999px;
+  font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap;
+  transition: background var(--fast);
+  &:hover { background: var(--red); }
+}
+.menu-toggle { display: none; }
+
+.menu ul { display: flex; gap: clamp(16px, 2.2vw, 36px); }
+.menu a {
+  position: relative; display: block; padding: 12px 0;
+  font-weight: 600; font-size: 1.02rem; text-decoration: none; white-space: nowrap;
+  &::before, &::after { content: ''; position: absolute; bottom: 5px; background: var(--wire); }
+  &::before { /* wire */
+    left: 0; right: 0; height: 4px; border-radius: 2px;
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--snap);
+  }
+  &::after { /* terminal */
+    right: -5px; bottom: 2px; width: 10px; height: 10px; border-radius: 50%;
+    transform: scale(0); transition: transform .2s var(--snap);
+  }
+  &:hover::before, &[aria-current]::before { transform: none; }
+  &[aria-current]::after { transform: none; transition-delay: .25s; }
+}
+.menu-extra { display: none; }
+
+@media (max-width: 899px) {
+  :root { --header: 64px; }
+  .header-phone {
+    order: 1; width: 48px; height: 48px; padding: 0; justify-content: center;
+    span { display: none; }
+  }
+  .menu-toggle {
+    order: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+    background: none; border: 2px solid var(--ink); border-radius: 50%;
+  }
+  .menu-toggle-bars {
+    display: grid; gap: 6px;
+    i { width: 20px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .35s var(--snap); }
+  }
+  .is-open .menu-toggle-bars i:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .is-open .menu-toggle-bars i:last-child { transform: translateY(-4.25px) rotate(-45deg); }
+
+  .menu {
+    position: fixed; inset: 0; z-index: -1; height: 100dvh; overflow-y: auto;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    padding: calc(var(--header) + 32px) var(--gutter) 32px;
+    background: var(--amber);
+    clip-path: circle(0 at calc(100% - 44px) 32px); visibility: hidden;
+    transition: clip-path .55s var(--glide), visibility 0s .55s;
+    ul { display: block; }
+    li { border-bottom: 2px solid var(--ink); }
+    a {
+      padding: 18px 0; white-space: normal;
+      font-size: clamp(1.7rem, 8.4vw, 2.6rem); font-weight: 800; font-stretch: 118%; line-height: 1.1; letter-spacing: -.02em;
+      transform: translateX(calc(40px + var(--i) * 26px)); transition: transform .6s var(--snap);
+      &::before, &::after { display: none; }
     }
   }
+  .is-open .menu {
+    clip-path: circle(150vmax at calc(100% - 44px) 32px); visibility: visible; transition-delay: 0s;
+    a { transform: none; }
+  }
+  .menu-extra { display: block; font-weight: 600; }
 }
-
-.scrolled-pos {
-  background: linear-gradient(#1f242a, #404e51);
-  box-shadow: 0 2px 4px 1px rgba(199, 199, 199, 0.3);
-  transition-timing-function: ease-in;
-  transition: 0.3s;
-}
+html:not([data-motion]) .header::before { transform: none; } /* no JavaScript: always legible */

@@ -1,61 +1,34 @@
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
-import styled from 'styled-components';
+import { onScrollFrame, useMotion } from '../js/motion';
 
-const ScrollToTopContainerStyle = styled.div`
-    position: fixed;
-    bottom: 35px;
-    right: 0;
-    margin-right: 10px;
-    display: ${(props) => props.isVisible ? 'block' : 'none'};
-    z-index: 9999;
+import Icon from './Icon';
 
-    @media screen and (max-width:1024px) {
-      bottom: 25px;
-    }
-`;
-
+/** Back-to-top button; its ring fills up as the page is read. */
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const [progress, setProgress] = useState(0);
+  const { on } = useMotion();
 
-  useEffect(() => {
-    scrollTop();
-  }, [pathname]);
-  
-  return null;
-};
+  useEffect(() => onScrollFrame(() => {
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    setProgress(window.scrollY > window.innerHeight * 0.6 ? Math.round(window.scrollY / range * 100) / 100 : 0);
+  }), []);
 
-const ScrollToTopContainer = (props) => {
-  const [visible, setVisible] = useState(false);
-  
-  const toggleVisible = () => {
-    const scrolled = document.documentElement.scrollTop;
-    if (scrolled > 300){
-      setVisible(true);
-    } 
-    else if (scrolled <= 300){
-      setVisible(false);
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener('scroll', toggleVisible);
-  }, []);
-
-  
   return (
-    <ScrollToTopContainerStyle isVisible={visible}>{props.children}</ScrollToTopContainerStyle>
+    <button
+      type="button"
+      className={`to-top ${progress ? 'is-visible' : ''}`}
+      tabIndex={progress ? 0 : -1}
+      aria-label="Späť hore"
+      aria-hidden={progress ? undefined : true}
+      onClick={() => window.scrollTo({ top: 0, behavior: on ? 'smooth' : 'auto' })}
+    >
+      <svg className="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="24" pathLength="1" style={{ strokeDashoffset: 1 - progress }}/>
+      </svg>
+      <Icon name="up" size={20}/>
+    </button>
   );
-}
-
-const scrollTop = () => {
-  window.scrollTo({
-    top: 0, 
-    behavior: 'smooth'/* you can also use 'auto' behaviour in place of 'smooth' */
-  });
 };
 
-export { ScrollToTop };
-export { ScrollToTopContainer };
-export { scrollTop };
+export default ScrollToTop;

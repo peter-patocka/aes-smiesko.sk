@@ -6,7 +6,7 @@ Online: http://www.aes-smiesko.sk
 
 ## Requirements
 
-Node version 18+
+Node version 22.22+ (or 24.15+, 26+)
 
 ## Installation
 
@@ -21,22 +21,37 @@ In the project directory, you can run:
 Runs the app in the development mode.<br />
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+The page updates as you edit.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.
+Runs the Vitest suite once. Use `npx vitest` for watch mode.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production to the `build` folder with [Vite](https://vite.dev). The files are minified and their names include hashes.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+`scripts/build.js` also renders the page into `build/index.html`, so the content is available before (and without) JavaScript, and generates the service worker for offline use.
+
+### `npm run preview`
+
+Serves the finished `build` folder locally.
+
+### `npm run lint`
+
+Checks the code style with ESLint.
+
+## Design system
+
+- **Idea:** the logo (a car dissolving into circuitry) became a wiring harness. Each service owns one wire colour, defined in `src/content/site.js`.
+- **Content:** contact details, services and the hourly rate live in `src/content/site.js`. Structured data is in `index.html`; keep the two in sync.
+- **Tokens:** colours, spacing and motion timing are the custom properties at the top of `src/styles/base.scss`.
+- **Motion:** everything runs through `src/js/motion.js` and `<html data-motion="on|off">`. It honours `prefers-reduced-motion`; visitors can switch it with the "Animácie" control.
+- **Font:** Archivo (SIL OFL), subset to Slovak. Characters outside the subset fall back to Arial.
 
 ### Deployment
+
+`public/CNAME` keeps the custom domain connected; do not remove it.
 
 Push the React app to the GitHub repository:
 

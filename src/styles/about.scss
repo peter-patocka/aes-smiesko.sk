@@ -1,0 +1,44 @@
+.about {
+  position: relative; overflow: clip;
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 24px;
+  padding: var(--section) var(--gutter);
+  background: var(--panel);
+  .section-title { grid-column: 1 / -1; }
+}
+.about-statement {
+  grid-column: 1 / 12; margin-top: clamp(32px, 5vw, 72px);
+  font-size: clamp(1.75rem, 4.3vw, 4.1rem); font-weight: 700; font-stretch: 100%; line-height: 1.12; letter-spacing: -.02em;
+  text-wrap: balance;
+  span {
+    /* words switch on one after another with scroll; the "off" grey still passes AA */
+    --lit: clamp(0, var(--p, 1) * (var(--n) + 3) - var(--i), 1);
+    color: var(--ink);
+    color: color-mix(in srgb, var(--ink) calc(var(--lit) * 100%), #6d787b);
+  }
+}
+.about-photo {
+  grid-column: 1 / 6; align-self: center; margin-top: clamp(48px, 7vw, 120px); margin-left: calc(var(--gutter) * -1.6);
+  overflow: hidden; border-radius: 50%; aspect-ratio: 1; background: #0c0e0f;
+  img { width: 100%; height: 100%; object-fit: cover; transform: rotate(calc((var(--p, .5) - .5) * -26deg)) scale(1.12); }
+}
+.loom {
+  grid-column: 7 / -1; align-self: center; margin-top: clamp(48px, 7vw, 120px);
+  li { position: relative; padding: 0 0 clamp(36px, 4vw, 60px); }
+  p { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.45; }
+}
+.loom-wire { /* each qualification hangs on its own wire coming out of the gear knob */
+  display: block; position: relative; height: 8px; width: calc(100% + 24vw); margin: 0 0 22px -24vw;
+  background: var(--wire); border-radius: 4px; transform-origin: 0 50%;
+  transition: transform 1.1s var(--glide) calc(var(--i) * .12s);
+  z-index: 0;
+  &::after { content: ''; position: absolute; right: -4px; top: -8px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 7px solid var(--wire); }
+}
+.about-photo { position: relative; z-index: 1; }
+html[data-motion='on'] .loom li:not([data-reveal='in']) .loom-wire { transform: scaleX(0); }
+
+@media (max-width: 899px) {
+  .about { display: block; }
+  .about-photo { width: 78vw; margin-left: -22vw; }
+  .loom { margin-top: 48px; }
+  .loom-wire { width: calc(100% + var(--gutter)); margin-left: calc(var(--gutter) * -1); }
+}

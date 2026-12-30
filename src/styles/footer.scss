@@ -1,50 +1,11 @@
-.footer-container {
-    /* Footer Container Settings */
-        display: block;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        padding: 18px 20px;
-        width: 100%;
-        position: relative;
-        background-color: #f0f0f0;
-        box-shadow: 0 -6px 3px -6px rgba(199, 199, 199, 0.9);
-        z-index: 99;
-    /* ----------END OF FOOTER CONTAINER SETTINGS---------- */
-
-    /* Footer text and links */
-        p, a {
-            font-size: 16px;
-            color: #5C5D5D;
-            line-height: 1.2;
-            text-align: center;
-            text-decoration: none;
-            text-shadow: 1px 1px 1px #d3d3d3;
-            
-            a {
-              color: #000;
-              font-style: oblique;
-              font-weight: bold;
-
-              &:hover {
-                color:#2a9d90;
-              }
-            }
-        }
-    /* -------------(END)-------------- */
-
-    /* Footer Icon Settings */
-        .footer-container_icon {
-            color: #2a9d90;
-        }
-    /* -------------(END)-------------- */
-
-  @media screen and (max-width: 480px) {
-    padding: 14px;
-
-    p, a {
-      font-size: 14px;
-    }
-  }
-
+.footer {
+  display: grid; grid-template-columns: 1.3fr 1.3fr .7fr auto; gap: 40px clamp(28px, 5vw, 80px);
+  padding: clamp(48px, 6vw, 88px) var(--gutter); background: var(--ink); color: #fff;
+  a { display: inline-block; padding: 7px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .35s var(--snap); &:hover { background-size: 100% 2px; } }
 }
+.footer-brand { svg { width: 190px; height: auto; } p { margin-top: 20px; max-width: 15em; } .logo-accent { fill: #ff3b2f; } }
+.footer-services li { display: flex; align-items: center; gap: 12px; &::before { content: ''; flex: none; width: 18px; height: 7px; border-radius: 4px; background: var(--wire); } }
+.footer-end { display: grid; justify-items: start; align-content: start; gap: 14px; .ignition-lock { background: #0f1517; } p { font-size: 1rem; } }
+.footer .footer-github { padding: 10px 10px 10px 0; background: none; &:hover { color: var(--amber); } }
+@media (max-width: 1100px) { .footer { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .footer { grid-template-columns: 1fr; padding-bottom: 96px; } }

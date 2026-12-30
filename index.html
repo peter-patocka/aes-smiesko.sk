@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e6ebe9" />
+  <meta name="robots" content="index, follow">
+  <title>aes-smiesko.sk | autoelektrikár Bratislava (Boreková 30, Podunajské Biskupice)</title>
+  <meta name="description"
+        content="Autoelektrikár, Autodiagnostika, Alarmy a zabezpečovacie systémy, Parkovací asistenti, Montáže a opravy kamier, Servis rádií a multimediálnych systémov">
+  <link rel="canonical" href="https://www.aes-smiesko.sk/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sk_SK" />
+  <meta property="og:url" content="https://www.aes-smiesko.sk/" />
+  <meta property="og:title" content="Autoelektronický servis Bratislava – Ing. Jozef Smieško" />
+  <meta property="og:description" content="U nás sa postaráme o elektroniku Vášho vozidla s profesionálnou starostlivosťou a prístupom." />
+  <meta property="og:image" content="https://www.aes-smiesko.sk/web-app-manifest-512x512.png" />
+
+  <!-- Favicons -->
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Autoelektronický servis, Ing. Jozef Smieško",
+    "url": "https://www.aes-smiesko.sk/",
+    "image": "https://www.aes-smiesko.sk/web-app-manifest-512x512.png",
+    "telephone": "+421905627526",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Boreková 30",
+      "postalCode": "821 06",
+      "addressLocality": "Bratislava",
+      "addressCountry": "SK"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "sameAs": ["https://www.facebook.com/autoalarmy/"]
+  }
+  </script>
+
+  <!-- Decides before first paint whether the page may move (see src/js/motion.js). -->
+  <script>
+    (function (root) {
+      var saved;
+      try { saved = localStorage.getItem('aes-motion'); } catch (e) {}
+      var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var able = 'IntersectionObserver' in window;
+      root.dataset.motion = able && (saved || (reduced ? 'off' : 'on')) === 'on' ? 'on' : 'off';
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.jsx"></script>
+</body>
+</html>

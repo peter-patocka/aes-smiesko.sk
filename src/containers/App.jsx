@@ -1,31 +1,22 @@
-import { BrowserRouter as Router } from 'react-router-dom';
-
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-
-import { solid } from '@fortawesome/fontawesome-svg-core/import.macro';
-
-import { ScrollToTop, ScrollToTopContainer, scrollTop } from '../components/ScrollToTop';
-import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Header from '../components/Header';
+import ScrollToTop from '../components/ScrollToTop';
+import { MotionContext, useMotionState, usePageObservers } from '../js/motion';
+import MainPage from '../pages/index';
 
-import { ButtonRegular } from '../components/buttons/ButtonRegular';
-import { buttonColor, whiteRegular } from '../constants/styles';
-
-import Routing from './Routing';
-
+// The site is a single page: every path renders it, exactly as the former catch-all route did.
 const App = () => {
+  const motion = useMotionState();
+  usePageObservers();
+
   return (
-    <Router>
-      <ScrollToTop />
+    <MotionContext.Provider value={motion}>
+      <a className="skip-link" href="#obsah">Preskočiť na obsah</a>
       <Header/>
-      <Routing />
-      <ScrollToTopContainer>
-        <ButtonRegular type="button" btnWidth="40px" btnPadding="10px" btnBorderRadius="50%" onClick={scrollTop} btnColor="#3f494b" btnHover={whiteRegular} btnTextColor={whiteRegular} btnTextHoverColor={buttonColor} btnText="" aria-label="Scroll to top button">
-          <FontAwesomeIcon icon={solid('angle-up')} size="1x" />
-        </ButtonRegular>
-      </ScrollToTopContainer>
-      <Footer />
-    </Router>
+      <MainPage/>
+      <ScrollToTop/>
+      <Footer/>
+    </MotionContext.Provider>
   );
 };
 
